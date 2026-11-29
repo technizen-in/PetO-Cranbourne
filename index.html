@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PetO Cranbourne | Pet Centre</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#fffdf8;
+    color:#263238;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1180px;
+    margin:auto;
+}
+
+/* NAVBAR */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#ffffff;
+    border-bottom:1px solid #eee8dc;
+    padding:18px 0;
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:-1px;
+    color:#214e34;
+}
+
+.logo span{
+    color:#e88a35;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-links a{
+    font-weight:600;
+    font-size:14px;
+    color:#34443b;
+}
+
+.nav-btn{
+    background:#e88a35;
+    color:white !important;
+    padding:11px 19px;
+    border-radius:30px;
+}
+
+@media(max-width:760px){
+    .nav-links{
+        display:none;
+    }
+}
+
+/* HERO */
+.hero{
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    background:
+        linear-gradient(90deg,rgba(26,55,38,.92) 0%,rgba(26,55,38,.75) 42%,rgba(26,55,38,.15) 100%),
+        url("https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.hero-content{
+    max-width:700px;
+    color:white;
+    padding:80px 0;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#f1a052;
+    color:white;
+    padding:7px 15px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.03;
+    letter-spacing:-2px;
+    margin-bottom:22px;
+}
+
+.hero p{
+    font-size:19px;
+    max-width:620px;
+    color:#f5f4ed;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 24px;
+    border-radius:30px;
+    font-weight:800;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    background:#e88a35;
+    color:#fff;
+}
+
+.btn-light{
+    background:#fff;
+    color:#214e34;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 0;
+}
+
+.section-head{
+    max-width:720px;
+    margin-bottom:45px;
+}
+
+.section-head span{
+    color:#e27f2e;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:13px;
+    letter-spacing:1.5px;
+}
+
+.section-head h2{
+    font-size:42px;
+    line-height:1.1;
+    color:#214e34;
+    margin:10px 0 15px;
+}
+
+.section-head p{
+    color:#68736c;
+}
+
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.about-image{
+    height:500px;
+    border-radius:28px;
+    background:
+        url("https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1000&q=85")
+        center/cover;
+}
+
+.about-text h3{
+    font-size:31px;
+    color:#214e34;
+    margin-bottom:18px;
+}
+
+.about-text p{
+    margin-bottom:18px;
+    color:#657068;
+}
+
+.check-list{
+    list-style:none;
+    margin-top:25px;
+}
+
+.check-list li{
+    margin:13px 0;
+    font-weight:700;
+}
+
+.check-list li::before{
+    content:"✓";
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    background:#e8f1e8;
+    color:#2f7045;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+/* CATEGORIES */
+.categories{
+    background:#f2f5ed;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.category-card{
+    background:white;
+    border-radius:22px;
+    padding:32px;
+    min-height:210px;
+    border:1px solid #e5e9df;
+    transition:.25s;
+}
+
+.category-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(30,60,40,.09);
+}
+
+.category-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.category-card h3{
+    color:#214e34;
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.category-card p{
+    color:#6c766f;
+    font-size:14px;
+}
+
+/* PET CARE */
+.pet-care{
+    background:#fff;
+}
+
+.pet-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.pet-card{
+    border-radius:25px;
+    overflow:hidden;
+    background:#f8f5ec;
+}
+
+.pet-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.pet-card-content{
+    padding:25px;
+}
+
+.pet-card h3{
+    color:#214e34;
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.pet-card p{
+    color:#69736d;
+    font-size:14px;
+}
+
+/* LOCAL */
+.local{
+    background:#214e34;
+    color:white;
+}
+
+.local-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:55px;
+    align-items:center;
+}
+
+.local h2{
+    font-size:44px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.local p{
+    color:#dbe5dc;
+    margin-bottom:20px;
+}
+
+.local-box{
+    background:#ffffff;
+    color:#26382d;
+    padding:35px;
+    border-radius:25px;
+}
+
+.local-box h3{
+    color:#214e34;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.local-box p{
+    color:#68726c;
+}
+
+/* CTA */
+.cta{
+    padding:85px 0;
+    background:
+        linear-gradient(90deg,rgba(232,138,53,.94),rgba(230,155,80,.82)),
+        url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    color:white;
+}
+
+.cta-content{
+    text-align:center;
+    max-width:780px;
+    margin:auto;
+}
+
+.cta h2{
+    font-size:46px;
+    line-height:1.1;
+    margin-bottom:15px;
+}
+
+.cta p{
+    font-size:18px;
+    margin-bottom:28px;
+}
+
+/* CONTACT */
+.contact-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:35px;
+}
+
+.contact-card{
+    background:#f4f6f0;
+    padding:35px;
+    border-radius:25px;
+}
+
+.contact-card h3{
+    color:#214e34;
+    font-size:27px;
+    margin-bottom:20px;
+}
+
+.contact-item{
+    margin:18px 0;
+}
+
+.contact-item strong{
+    display:block;
+    color:#214e34;
+    margin-bottom:3px;
+}
+
+.contact-item a{
+    color:#59655e;
+}
+
+.map{
+    width:100%;
+    min-height:420px;
+    border:0;
+    border-radius:25px;
+}
+
+/* TECHNIZEN PROMO */
+.tech-promo{
+    background:#fff5e9;
+    padding:80px 0;
+}
+
+.tech-box{
+    max-width:1000px;
+    margin:auto;
+    background:#ffffff;
+    border:2px solid #f2d4ad;
+    border-radius:30px;
+    padding:55px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(90,65,30,.08);
+}
+
+.tech-box .small{
+    color:#d97824;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.tech-box h2{
+    font-size:44px;
+    color:#214e34;
+    margin:12px 0;
+}
+
+.tech-box h3{
+    font-size:24px;
+    color:#e27f2e;
+    margin-bottom:15px;
+}
+
+.tech-box p{
+    max-width:720px;
+    margin:0 auto 25px;
+    color:#68726c;
+}
+
+.price{
+    font-size:34px;
+    font-weight:900;
+    color:#214e34;
+    margin:20px 0 5px;
+}
+
+.renewal{
+    color:#e27f2e;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.benefits{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+
+.benefit{
+    background:#f2f5ed;
+    padding:9px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    color:#385342;
+}
+
+.tech-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.tech-btn{
+    padding:14px 22px;
+    border-radius:30px;
+    font-weight:800;
+    background:#214e34;
+    color:white;
+}
+
+.tech-btn.orange{
+    background:#e88a35;
+}
+
+.tech-btn.outline{
+    background:white;
+    color:#214e34;
+    border:2px solid #214e34;
+}
+
+/* FOOTER */
+footer{
+    background:#18251d;
+    color:#d9e0da;
+    padding:55px 0 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr .8fr;
+    gap:40px;
+    margin-bottom:40px;
+}
+
+footer h3{
+    color:white;
+    margin-bottom:15px;
+}
+
+footer p,
+footer a{
+    color:#aeb9b1;
+    font-size:14px;
+}
+
+.footer-links a{
+    display:block;
+    margin:8px 0;
+}
+
+.footer-bottom{
+    border-top:1px solid #344138;
+    padding-top:25px;
+    text-align:center;
+    font-size:13px;
+    color:#9eaaa1;
+}
+
+.footer-bottom a{
+    color:#f0a05a;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.popup-box{
+    width:100%;
+    max-width:500px;
+    background:white;
+    border-radius:28px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,.3);
+}
+
+.popup-logo{
+    font-size:27px;
+    font-weight:900;
+    color:#214e34;
+    margin-bottom:20px;
+}
+
+.popup-box h2{
+    color:#214e34;
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.popup-box p{
+    color:#667169;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.popup-box strong{
+    color:#214e34;
+}
+
+.popup-btn{
+    display:inline-block;
+    background:#e88a35;
+    color:white;
+    padding:13px 25px;
+    border-radius:30px;
+    font-weight:800;
+    margin-top:10px;
+}
+
+/* FLOATING WHATSAPP */
+.whatsapp{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    z-index:5000;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+
+    .about-grid,
+    .local-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .category-grid,
+    .pet-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero{
+        min-height:580px;
+    }
+
+    .section-head h2,
+    .local h2,
+    .cta h2,
+    .tech-box h2{
+        font-size:36px;
+    }
+}
+
+@media(max-width:560px){
+
+    section{
+        padding:65px 0;
+    }
+
+    .category-grid,
+    .pet-grid,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-image{
+        height:380px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .tech-box{
+        padding:35px 20px;
+    }
+
+    .tech-box h2{
+        font-size:32px;
+    }
+
+    .popup-box{
+        padding:30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div class="popup" id="techPopup">
+    <div class="popup-box">
+        <div class="popup-logo">Technizen Solutions</div>
+
+        <h2>Sample Website Concept</h2>
+
+        <p>
+            This website is a sample concept developed by
+            <strong>Technizen Solutions</strong>.
+        </p>
+
+        <p>
+            All rights reserved to Technizen Solutions.
+            Want a professional website for your business?
+        </p>
+
+        <p>
+            Visit <strong>technizen.com.au</strong> or contact us on
+            <strong>+61 3 4236 1236</strong>.
+        </p>
+
+        <a href="https://technizen.com.au/promo"
+           target="_blank"
+           class="popup-btn">
+           Learn More
+        </a>
+
+        <br>
+
+        <button onclick="closePopup()"
+                style="margin-top:15px;border:0;background:none;color:#536158;font-weight:700;cursor:pointer;">
+            Continue to Website
+        </button>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="container nav-inner">
+
+        <div class="logo">
+            Pet<span>O</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#categories">Pet Essentials</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-btn">Visit Us</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">CRANBOURNE PET CENTRE</span>
+
+            <h1>
+                Everything for your favourite companions.
+            </h1>
+
+            <p>
+                A friendly local destination for pet lovers in
+                Cranbourne and the surrounding community.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#categories" class="btn btn-primary">
+                    Explore Pet Essentials
+                </a>
+
+                <a href="#contact" class="btn btn-light">
+                    Find Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-image"></div>
+
+            <div class="about-text">
+
+                <div class="section-head">
+                    <span>WELCOME TO PETO CRANBOURNE</span>
+                    <h2>A place made for pets & their people.</h2>
+                </div>
+
+                <h3>Pet shopping should feel simple.</h3>
+
+                <p>
+                    PetO Cranbourne is a local pet centre serving
+                    pet owners around Cranbourne and the wider
+                    south-east Melbourne community.
+                </p>
+
+                <p>
+                    Whether you're welcoming a new companion home,
+                    looking after a much-loved family pet, or simply
+                    searching for something special, our store is
+                    designed around the needs of pets and their people.
+                </p>
+
+                <ul class="check-list">
+                    <li>Pet-focused shopping</li>
+                    <li>Friendly local experience</li>
+                    <li>Products for everyday pet needs</li>
+                    <li>A convenient Cranbourne location</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+
+    <div class="container">
+
+        <div class="section-head">
+            <span>SHOP FOR YOUR PET</span>
+            <h2>Pet essentials, made easy.</h2>
+            <p>
+                Discover a range of pet-focused essentials for
+                everyday life with your companion.
+            </p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🐶</div>
+                <h3>Dog Essentials</h3>
+                <p>
+                    Everyday essentials and accessories for your
+                    canine companion.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🐱</div>
+                <h3>Cat Essentials</h3>
+                <p>
+                    Explore practical and thoughtful products
+                    for life with your cat.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🐦</div>
+                <h3>Small Pets</h3>
+                <p>
+                    Essentials and accessories for smaller
+                    animal companions.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🦴</div>
+                <h3>Treats & Rewards</h3>
+                <p>
+                    Make everyday moments more enjoyable with
+                    pet-friendly treats and rewards.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🛏️</div>
+                <h3>Comfort</h3>
+                <p>
+                    Help create a comfortable space where your
+                    pet can relax and feel at home.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎾</div>
+                <h3>Toys & Accessories</h3>
+                <p>
+                    Add a little more fun and enrichment to
+                    your pet's everyday routine.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PET EXPERIENCE -->
+<section class="pet-care" id="experience">
+
+    <div class="container">
+
+        <div class="section-head">
+            <span>FOR EVERY PET LOVER</span>
+            <h2>More than a shopping trip.</h2>
+            <p>
+                Your pets are part of the family. The right essentials
+                can make everyday life together even better.
+            </p>
+        </div>
+
+        <div class="pet-grid">
+
+            <div class="pet-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85"
+                    alt="Happy dog">
+
+                <div class="pet-card-content">
+                    <h3>Happy Companions</h3>
+                    <p>
+                        Find everyday essentials that help make
+                        life with your pet more enjoyable.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pet-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=900&q=85"
+                    alt="Cat relaxing">
+
+                <div class="pet-card-content">
+                    <h3>Comfort at Home</h3>
+                    <p>
+                        Create a welcoming environment where your
+                        pets can relax and feel at home.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pet-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=900&q=85"
+                    alt="Pet playing">
+
+                <div class="pet-card-content">
+                    <h3>Play & Enrichment</h3>
+                    <p>
+                        Bring more play, activity and personality
+                        into your pet's daily routine.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LOCAL -->
+<section class="local">
+
+    <div class="container">
+
+        <div class="local-grid">
+
+            <div>
+
+                <span class="eyebrow">YOUR LOCAL PET CENTRE</span>
+
+                <h2>
+                    Proudly serving pet lovers in Cranbourne.
+                </h2>
+
+                <p>
+                    Conveniently located on S Gippsland Highway,
+                    PetO Cranbourne is easy to reach for local
+                    pet owners looking for everyday pet essentials.
+                </p>
+
+                <a href="#contact" class="btn btn-light">
+                    Get Directions
+                </a>
+
+            </div>
+
+            <div class="local-box">
+
+                <h3>Visit PetO Cranbourne</h3>
+
+                <p>
+                    <strong>Address</strong><br>
+                    14/350-398 S Gippsland Hwy,<br>
+                    Cranbourne VIC 3977, Australia
+                </p>
+
+                <p style="margin-top:18px;">
+                    <strong>Phone</strong><br>
+                    <a href="tel:+61359913900">
+                        +61 3 5991 3900
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <h2>
+                Your pet deserves the good stuff.
+            </h2>
+
+            <p>
+                Visit PetO Cranbourne and make your next
+                pet-shopping trip a little easier.
+            </p>
+
+            <a href="#contact" class="btn btn-light">
+                Visit PetO Cranbourne
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-head">
+            <span>FIND US</span>
+            <h2>Come and say hello.</h2>
+            <p>
+                Find PetO Cranbourne on S Gippsland Highway.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <h3>PetO Cranbourne</h3>
+
+                <div class="contact-item">
+                    <strong>Address</strong>
+                    <span>
+                        14/350-398 S Gippsland Hwy,<br>
+                        Cranbourne VIC 3977, Australia
+                    </span>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    <a href="tel:+61359913900">
+                        +61 3 5991 3900
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    <span>
+                        Cranbourne, Victoria
+                    </span>
+                </div>
+
+                <a
+                    href="https://www.google.com/maps/place/PetO+Cranbourne+(formerly+Best+Friends+Pets)/@-38.0870871,145.2797875,102m/"
+                    target="_blank"
+                    class="btn btn-primary"
+                    style="margin-top:12px;">
+                    Open in Google Maps
+                </a>
+
+            </div>
+
+            <iframe
+                class="map"
+                src="https://www.google.com/maps?q=14/350-398%20S%20Gippsland%20Hwy,%20Cranbourne%20VIC%203977&output=embed"
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNIZEN PROMO -->
+<section class="tech-promo">
+
+    <div class="container">
+
+        <div class="tech-box">
+
+            <div class="small">LOVE THIS WEBSITE?</div>
+
+            <h2>
+                We Can Build A Similar Or Even Better Website For You.
+            </h2>
+
+            <h3>
+                Give Your Business A Professional Online Presence.
+            </h3>
+
+            <p>
+                Get a modern, mobile-friendly website with your own
+                custom domain such as
+                <strong>yourbusiness.com.au</strong>.
+            </p>
+
+            <div class="price">
+                Single page site starting A$299
+            </div>
+
+            <div class="renewal">
+                for the first year · Renewal 60% OFF
+            </div>
+
+            <div class="benefits">
+
+                <span class="benefit">✓ Own Domain</span>
+                <span class="benefit">✓ Brand Protection</span>
+                <span class="benefit">✓ 24×7 Availability</span>
+                <span class="benefit">✓ More Enquiries</span>
+                <span class="benefit">✓ Mobile Friendly</span>
+                <span class="benefit">✓ Better Visibility</span>
+                <span class="benefit">✓ Booking & Enquiry Management</span>
+                <span class="benefit">✓ Professional Credibility</span>
+
+            </div>
+
+            <div class="tech-buttons">
+
+                <a
+                    href="https://wa.me/61342361236"
+                    target="_blank"
+                    class="tech-btn">
+                    BUILD MY WEBSITE
+                </a>
+
+                <a
+                    href="https://technizen.com.au/pay299"
+                    target="_blank"
+                    class="tech-btn orange">
+                    Get this template
+                </a>
+
+                <a
+                    href="https://technizen.com.au/promo"
+                    target="_blank"
+                    class="tech-btn outline">
+                    Browse other templates
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>PetO Cranbourne</h3>
+
+                <p>
+                    A modern sample website concept for a
+                    local pet centre in Cranbourne, Victoria.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+
+                <a href="#about">About</a>
+                <a href="#categories">Pet Essentials</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    14/350-398 S Gippsland Hwy,<br>
+                    Cranbourne VIC 3977
+                </p>
+
+                <p style="margin-top:10px;">
+                    <a href="tel:+61359913900">
+                        +61 3 5991 3900
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom" id="7lbpme">
+
+            This sample website was developed by
+            <a href="https://technizen.in/">Technizen Solutions</a>.
+
+            <br><br>
+
+            Want a website like this for your business?
+            Contact Technizen Solutions.
+
+            <br><br>
+
+            © 2026 Technizen Solutions · Sample Website Concept
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- FLOATING TECHNIZEN WHATSAPP -->
+<a
+    href="https://wa.me/61342361236"
+    target="_blank"
+    class="whatsapp"
+    aria-label="Contact Technizen Solutions on WhatsApp">
+    ☎
+</a>
+
+<script id="4t5te4">
+
+function closePopup(){
+    document.getElementById("techPopup").style.display="none";
+}
+
+document.getElementById("techPopup").addEventListener("click",function(e){
+    if(e.target === this){
+        closePopup();
+    }
+});
+
+</script>
+
+</body>
+</html>
